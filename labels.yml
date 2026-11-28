@@ -29,3 +29,45 @@
 - name: app
   color: "006b75"
   description: Betrifft eine Shopify-App
+# Shopify Factory: Zustände der unbeaufsichtigten Bearbeitung.
+# Übergabe eines Issues: Skill to-factory (setzt das Label factory).
+- name: factory
+  color: "5319e7"
+  description: Shopify Factory soll dieses Issue prüfen, bauen und abnehmen lassen
+- name: factory:new
+  color: "d4c5f9"
+  description: Factory – neu, noch nicht geprüft
+- name: factory:checking
+  color: "bfd4f2"
+  description: Factory – prüft Kriterien bzw. Bug-Beschreibung
+- name: factory:question
+  color: "fbc2a4"
+  description: Factory – Rückfrage, braucht eine Antwort
+- name: factory:rejected
+  color: "b60205"
+  description: Factory – so nicht baubar, Kriterien überarbeiten
+- name: factory:approved
+  color: "8250df"
+  description: Factory – geprüft und freigegeben, wartet auf Platz
+- name: factory:working
+  color: "f9a03f"
+  description: Factory – in Arbeit (Plan, Umsetzung, Tests)
+- name: factory:accepting
+  color: "1d76db"
+  description: Factory – unabhängige Abnahme läuft
+- name: factory:review
+  color: "e99695"
+  description: Factory – PR bereit, Mensch ist dran
+- name: factory:done
+  color: "0e8a16"
+  description: Factory – gemergt
+- name: factory:failed
+  color: "d93f0b"
+  description: Factory – technisch hängen geblieben, Kommentar startet neuen Versuch
+# Eingang und Entscheidungen (Spec playbook-github-stack, Epic #43).
+- name: anfrage
+  color: "c2e0c6"
+  description: Neue Kundenanfrage, noch nicht eingeordnet (km-intake)
+- name: decision
+  color: "0052cc"
+  description: Entscheidung mit Begründung und Beleg; PRs nennen die Nummer

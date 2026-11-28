@@ -32,6 +32,7 @@ compatibility: "git, Shopify CLI. Optional: gh CLI oder GitHub-MCP."
 
 - Kriterium und angrenzende Funktion prüfen (Regression).
 - Theme Check / Lint / Tests grün.
+- PR öffnen und das Review mit `km-pr-review` in einem frischen Kontext ohne Gesprächsverlauf ausführen lassen (Person oder Subagent). Befunde beheben oder im PR begründen, bevor gemergt wird.
 - PR-Vorlage mit Ursache, Fix und Prüfergebnis.
 
 ## Feste Regeln

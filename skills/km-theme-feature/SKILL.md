@@ -10,7 +10,7 @@ compatibility: "git, Shopify CLI. Optional: gh CLI oder GitHub-MCP, Shopify Dev 
 ## Voraussetzungen (sonst stoppen)
 
 - Issue mit Akzeptanzkriterien existiert und ist freigegeben (nicht `needs-spec`/`needs-approval`).
-- `AGENTS.md` gelesen (Basis-Theme, Konventionen, Prüf-Befehle).
+- `AGENTS.md` gelesen (Basis-Theme, Konventionen, Prüf-Befehle). Widerspricht eine Regel dieses Skills der `AGENTS.md` (z. B. zu Locales oder `config/settings_data.json`), gilt die `AGENTS.md`.
 
 ## Werkzeuge
 
