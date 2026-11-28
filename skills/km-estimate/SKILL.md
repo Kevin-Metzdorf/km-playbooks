@@ -57,6 +57,14 @@ Schreibregeln:
 
 Veröffentlichen mit dem Skript `publish-kundenfassung.sh` des Playbooks (`--kunde --thema --version --datei`; prüft interne Marker und legt einen secret Gist an). Ohne Skript: `gh gist create --secret --desc "<Kunde/Projekt> – <Thema> · Stand <JJJJ-MM-TT> · v<Version>" <datei>`. Nie public. Dazu eine Begleitnachricht von 2–3 Sätzen mit dem Link, die der Nutzer über den Kanal des Kunden (Teams, Mail, Slack) verschickt. Gist-Link und Stand im Issue eintragen.
 
+## 5. Nach der Freigabe
+
+- Freigabe des Kunden ins Anfrage-Issue übernehmen: wer, wann, Beleg (bei Teams oder Slack Wortlaut, Datum, Absender-Rolle).
+- Großes Vorhaben → weiter mit `km-sdd-spec` (Epic, Spec).
+- Einzel-Feature → Feature-Issue (Formular „Feature“) mit nummerierten Akzeptanzkriterien (`AK-1` …, Gegeben/Wenn/Dann), Verweis auf das Anfrage-Issue und den Freigabe-Nachweis. Die Kriterien sind die, die der Kunde in der Kundenfassung freigegeben hat. Danach selbst umsetzen (`km-theme-feature`, `km-app-feature`) oder an die Factory übergeben (`to-factory`).
+- Change Request → `km-change-request`.
+- Anfrage-Issue mit Verweis auf das Folge-Issue schließen.
+
 ## Feste Regeln
 
 - Rückfragen an den Nutzer eine nach der anderen.
@@ -69,4 +77,4 @@ Veröffentlichen mit dem Skript `publish-kundenfassung.sh` des Playbooks (`--kun
 1. Summe als Spanne und Größe S/M/L
 2. Tabelle je Teil mit Annahmen und Risiken (intern)
 3. Gist-Link und Begleitnachricht
-4. Nächster Schritt (Spec, Umsetzungs-Issue oder Change Request)
+4. Nach der Freigabe: Link zum Feature-, Epic- oder CR-Issue

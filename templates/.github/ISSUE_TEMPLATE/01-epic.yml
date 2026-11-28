@@ -57,5 +57,5 @@ body:
     id: freigabe
     attributes:
       label: Freigabe
-      description: Freigabe per Mail oder Gist-Kommentar (Confluence optional, nur wenn der Kunde es nutzt), nicht hier im Issue. Beleg eintragen.
-      value: "- Freigegeben von: \n- Datum: \n- Version: \n- Beleg (Mail-Datum mit Link, Gist-Kommentar oder Confluence-Link): "
+      description: Der Kunde gibt in seinem Kanal frei (Teams, Mail, Slack, Gist-Kommentar; Confluence optional). Hier steht der Nachweis.
+      value: "- Freigegeben von: \n- Datum: \n- Version: \n- Beleg (Mail-Datum mit Link, Gist-Kommentar, Wortlaut aus Teams/Slack mit Datum und Absender-Rolle oder Confluence-Link): "

@@ -8,6 +8,8 @@ Anforderung → Spezifikation → Klärung & Freigabe → Plan → Implementieru
      └──────────────── neue Erkenntnisse = Spec anpassen, nicht Code raten ───┘
 ```
 
+Bei einem Relaunch steht die Anforderung schon fest; Phase 0 „Anfrage“ und die Release-Phase einzelner Features aus [`docs/prozess.md`](prozess.md) entfallen hier. Der Go-Live läuft über die Checkliste von `km-relaunch`.
+
 **Grundregel:** Jede Phase endet mit einem *Artefakt* und einem *Gate*. Erst wenn das Gate erfüllt ist, geht es weiter.
 
 ---
@@ -182,7 +184,7 @@ Anforderung → Spezifikation → Klärung & Freigabe → Plan → Implementieru
 
 | Werkzeug | Rolle im Ablauf |
 |----------|-----------------|
-| **GitHub Project** | Spalten: `Anforderung` → `Spec` → `Wartet auf Freigabe` → `Bereit` → `In Arbeit` → `Review` → `Abnahme` → `Done` |
+| **GitHub Project** | Spalten: `Anfrage` → `Spec` → `Wartet auf Freigabe` → `Bereit` → `In Arbeit` → `Review` → `Kundenabnahme` → `Release` → `Done` (anlegen mit `scripts/setup-project.sh`) |
 | **Labels** | `epic`, `feature`, `admin-task`, `question`, `change-request` |
 | **Issue-Template** | Felder: Ziel, Akzeptanzkriterien, Nicht-Ziele, Code vs. Admin, offene Fragen |
 | **PR-Template** | `Closes #`, Akzeptanzkriterien als Checkboxen, Preview-Link, Screenshots |

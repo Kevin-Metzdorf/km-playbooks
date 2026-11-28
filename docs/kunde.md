@@ -16,11 +16,14 @@ Der Standardweg zum Kunden ist ein secret Gist-Link mit kurzer Begleitnachricht 
 
 | Schritt | Kunde bekommt | Kunde tut | Dauer-Richtwert |
 |---------|---------------|-----------|-----------------|
-| 1 Gespräch | Gesprächsnotiz (Mail, optional Gist/Confluence) | Ziel, Wünsche, Termin, Budget nennen | 60 min |
-| 2 Spec-Entwurf | Kundenfassung v0.x als secret Gist (Link per Mail) mit Tabelle „Offene Fragen“ | Fragen beantworten (Mail oder Gist-Kommentar, optional Confluence) | 2–5 Werktage |
-| 3 Freigabe | Spec v1.0 als Kundenfassung (Gist v1.0), Aufwandsschätzung, Issue-Liste | Freigabe per Mail oder Gist-Kommentar: „Freigegeben, v1.0“ | – |
-| 4 Umsetzung | Status-Update als Gist (Link per Mail) oder GitHub-Kommentar | Nichts, außer bei Rückfragen | je Spec |
-| 5 Abnahme | Abnahme-Checkliste (die Akzeptanzkriterien) | Jedes Kriterium prüfen und abhaken | – |
+| 0 Anfrage | Rückfragen als Gist (Link über seinen Kanal) | Fragen beantworten | 1–3 Werktage |
+| 1 Schätzung | Kundenfassung „Was passiert, was es braucht“ als Gist; Angebot getrennt (PDF/Mail) | Freigeben oder Rückfrage | – |
+| 2 Spec-Entwurf (großes Vorhaben) | Kundenfassung v0.x als Gist mit „Offene Fragen“ | Fragen beantworten | 2–5 Werktage |
+| 3 Freigabe | Spec v1.0 bzw. Feature mit Kriterien als Gist | „Freigegeben, v1.0“ über Teams, Mail, Slack oder Gist-Kommentar | – |
+| 4 Umsetzung | Status-Update als Gist bei Bedarf | Nichts, außer bei Rückfragen | je Umfang |
+| 5 Abnahme im Preview | Abnahme-Liste „Wenn Sie … tun, dann sehen Sie …“ mit Links | „Abgenommen“ oder Nummer + was nicht stimmt | – |
+| 6 Veröffentlichung | Kurze Anleitung, welches Theme veröffentlicht wird | Theme veröffentlichen (oder Kevin nach schriftlicher Freigabe) | 5 min |
+| 7 Nach dem Livegang | Kurzbericht des Tests | Nichts | – |
 
 ## Eingangskanäle
 
@@ -49,8 +52,8 @@ Alles, was der Kunde lesen soll – Rückfragen, Schätzung, Spec, Status, Abnah
 ## Regeln
 
 - **Die Quelle ist das Repo.** Die Spec-Datei `docs/specs/<thema>.md` ist die Quelle. Das Epic-Issue trägt die freigegebene Spec vollständig als sichtbare Kopie mit derselben Versionsnummer, die Kundenfassung (secret Gist; alternativ Confluence, wenn der Kunde es nutzt, oder PDF/Mail bei vertraulichen Inhalten) ebenso. Wird die Spec im Repo geändert, wird die Version hochgezählt und Epic samt Kundenfassung aktualisiert.
-- **Freigabe ist dokumentiert:** wer, wann, welche Version, welcher Nachweis (Gist-URL + Stand/Revision, Mail-Datum mit Link, übernommener Wortlaut aus Teams oder Slack mit Datum, oder Confluence-Link, falls genutzt). Der Nachweis steht im Epic-Issue; ohne diesen Eintrag ist Gate 3 nicht erfüllt.
-- **Alles außerhalb der freigegebenen Version ist ein Change Request.** Der Kunde formuliert den Wunsch per Mail oder als Kommentar (optional auch in Confluence), Kevin bewertet Aufwand und Termin, Kunde gibt frei, Spec bekommt neue Version. Kein Streit, ein Verwaltungsakt.
+- **Freigabe ist dokumentiert:** wer, wann, welche Version, welcher Nachweis (Gist-URL + Stand/Revision, Mail-Datum mit Link, übernommener Wortlaut aus Teams oder Slack mit Datum, oder Confluence-Link, falls genutzt). Der Nachweis steht im Epic-Issue bzw. beim Einzel-Feature im Feature-Issue; ohne diesen Eintrag ist Gate 3 nicht erfüllt.
+- **Alles außerhalb der freigegebenen Version ist ein Change Request.** Der Kunde formuliert den Wunsch in seinem Kanal (Teams, Mail, Slack) oder als Kommentar (optional auch in Confluence), Kevin bewertet Aufwand und Termin, Kunde gibt frei, Spec bekommt neue Version. Kein Streit, ein Verwaltungsakt.
 - **Technik bleibt im Repo.** Die Kundenfassung enthält keine API-Versionen, keinen Abschnitt „Code vs. Admin“, keine Repo-Pfade, keine internen Aufwände. Akzeptanzkriterien bleiben drin, weil der Kunde genau diese freigibt.
 - **Kundenfassung ist ein secret Gist.** Titel `<Kunde/Projekt> – <Thema> · Stand <JJJJ-MM-TT> · v<Version>`, nie public; Link und Stand kommen ins Epic-Issue.
 - **Vertraulichkeit:** Ein secret Gist ist nur linkgeschützt, nicht zugriffsgeschützt. Preise, Verträge und personenbezogene Daten gehören nicht hinein; dafür PDF/Mail oder der Confluence-Bereich des Kunden.
