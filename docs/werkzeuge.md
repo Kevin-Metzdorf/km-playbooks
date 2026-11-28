@@ -21,16 +21,16 @@ gh auth refresh -s project                       # einmalig: Scope für Projects
 ./scripts/setup-project.sh owner/repo            # legt an, was fehlt; mehrfach ausführbar
 ```
 
-Das Skript legt das Project „`<repo>` – SDD“ an (anderer Titel mit `--titel`), verknüpft das Repo und erstellt die Felder:
+Das Skript legt das Project „`<repo>` – SDD“ an (anderer Titel mit `--titel`), verknüpft das Repo, setzt die Phasen als Spalten im eingebauten Feld `Status` und erstellt die Felder:
 
 | Feld | Werte |
 |------|-------|
-| `Phase` | Anfrage · Spec · Wartet auf Freigabe · Bereit · In Arbeit · Review · Abnahme · Release · Done |
+| `Status` (eingebaut, Spalten) | Anfrage · Spec · Wartet auf Freigabe · Bereit · In Arbeit · Review · Abnahme · Release · Done |
 | `Typ` | Anfrage · Epic · Feature · Bug · Admin · CR · Entscheidung |
 | `Bereich` | Theme · App · Admin |
 | `Aufwand` | S (≤ 4 h) · M (≤ 16 h) · L (> 16 h), gesetzt von `km-estimate` |
 
-Das eingebaute Feld `Status` bleibt unangetastet: Die Shopify Factory pflegt dort ihre eigenen Zustände (siehe `docs/factory.md`). Im Browser einmal die Board-Ansicht anlegen und nach **Phase** gruppieren.
+Die Shopify Factory nutzt dasselbe Feld `Status`: Beim ersten Start ergänzt sie nur ihre zusätzlichen Spalten (Neu, In Prüfung, Rückfrage, Abgelehnt, Fehlgeschlagen); Bereit, In Arbeit, Review, Abnahme und Done teilen sich beide (siehe `docs/factory.md`). Ein Board, keine zweite Spaltenlogik. Bei einem neuen Project ersetzt das Skript die Standardspalten (Todo, In Progress); bei einem vorhandenen ergänzt es nur fehlende Phasen.
 
 Labels kommen getrennt: `./scripts/sync-labels.sh owner/repo`.
 
