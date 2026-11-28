@@ -3,13 +3,13 @@
 | | |
 |---|---|
 | **Epic** | #43 |
-| **Status** | Entwurf |
-| **Version** | 0.1 |
+| **Status** | Freigegeben (am 2026-11-28 von Kevin Metzdorf) |
+| **Version** | 1.0 |
 | **Bereich** | Playbook (Skills, Doku, Vorlagen, Skripte) |
 
 ## 1. Ziel
 
-Das Playbook deckt den ganzen Weg einer Kundenanfrage ab: von der Nachricht in Teams, Mail oder Slack bis zum geprüften Feature im Live-Shop. Jeder Schritt hat einen Skill oder eine Doku-Stelle. Alles läuft über GitHub (Issues, Projects, PRs). Slack ist nur Notizblock und Meldekanal. Die Shopify Factory ist ein Teil des Ablaufs.
+Das Playbook deckt den ganzen Weg einer Kundenanfrage ab: von der Nachricht in Teams, Mail oder Slack bis zum geprüften Feature im Live-Shop. Jeder Schritt hat einen Skill oder eine Doku-Stelle. Alles läuft über GitHub (Issues, Projects, PRs). Slack ist nur Notizblock und Meldekanal. Die Shopify Factory ist ein Teil des Ablaufs. Alles, was der Kunde lesen soll, geht als secret Gist in einfacher Sprache raus, verständlich ohne technisches Vorwissen.
 
 Anlass: Der Skill-Check vom 2026-11-28 fand Lücken (Anfrage aufnehmen, Aufwand schätzen, Release einzelner Features), einen falschen EGM-Einsatz in `km-bugfix` und Skills, die in Claude Code fehlen.
 
@@ -22,7 +22,8 @@ Anlass: Der Skill-Check vom 2026-11-28 fand Lücken (Anfrage aufnehmen, Aufwand 
 ## 3. Umfang
 
 **Enthalten**
-- Aufräumen: `km-bugfix`, `km-pr-review`, `km-theme-feature`, Labels, README (#42).
+- Aufräumen: `km-bugfix`, `km-pr-review`, `km-theme-feature`, Labels, README (#42), `km-project-scan` ins Repo.
+- Kundenkommunikation über secret Gists in einfacher Sprache (Schreibregeln in `docs/kunde.md`, Veröffentlichung mit `scripts/publish-kundenfassung.sh`).
 - Neue Skills: `km-intake`, `km-estimate`, `km-release`.
 - Neue Issue-Formulare: „Anfrage“ und „Entscheidung“.
 - Werkzeuge: GitHub Project anlegen (Skript), Slack als Notiz- und Meldekanal (Doku).
@@ -55,15 +56,16 @@ Anlass: Der Skill-Check vom 2026-11-28 fand Lücken (Anfrage aufnehmen, Aufwand 
 - [ ] **AK-1.3** **Gegeben** `km-theme-feature`, **wenn** eine Regel des Skills `AGENTS.md` widerspricht, **dann** sagt der Skill ausdrücklich, dass `AGENTS.md` gilt.
 - [ ] **AK-1.4** **Gegeben** `labels.yml`, **wenn** `sync-labels.sh` läuft, **dann** entstehen zusätzlich `factory`, die zehn `factory:*`-Labels, `decision` und `anfrage`.
 - [ ] **AK-1.5** **Gegeben** das README, **wenn** man die Skill-Tabelle liest, **dann** steht jeder Ordner unter `skills/` darin (schließt #42).
+- [ ] **AK-1.6** **Gegeben** `km-project-scan` (bisher nur lokal in `~/.agents/skills`), **wenn** PR 1 gemergt ist, **dann** liegt der Skill unter `skills/km-project-scan/`, besteht `check-skills.sh` und wird von `install-skills.sh` verlinkt.
 
 ### 5.2 Neue Skills (PR 2)
 
 - [ ] **AK-2.1** **Gegeben** eine Kundennachricht (Teams, Mail oder Slack), **wenn** `km-intake` läuft, **dann** entsteht ein Issue „Anfrage“ mit Quelle, Datum, Wortlaut-Zusammenfassung, Einordnung (Bug · Feature · Change Request · Beratung) und nächstem Skill.
 - [ ] **AK-2.2** **Gegeben** eine Anfrage „Funktion wie auf Shop X“, **wenn** `km-intake` läuft, **dann** hält das Issue fest: beobachtetes Verhalten, ob Theme-Code oder App (mit Beleg oder „ungeprüft“), betroffene Seiten und Geräte.
-- [ ] **AK-2.3** **Gegeben** offene Punkte, **wenn** `km-intake` Rückfragen erzeugt, **dann** sind sie kundentauglich, ohne Fachbegriffe und als eine Liste zum Kopieren in Teams, Mail oder Slack ausgegeben.
+- [ ] **AK-2.3** **Gegeben** offene Punkte, **wenn** `km-intake` Rückfragen erzeugt, **dann** stehen sie in einer Kundenfassung nach den Gist-Schreibregeln (AK-5.5), und es gibt eine kurze Begleitnachricht mit dem Gist-Link zum Kopieren in Teams, Mail oder Slack.
 - [ ] **AK-2.4** **Gegeben** eine eingeordnete Anfrage, **wenn** `km-estimate` läuft, **dann** gibt es eine Schätzung je Teil (Umsetzung, QA, Rollout, Admin-Arbeit) als Spanne in Stunden mit Annahmen und Risiken, intern im Issue.
-- [ ] **AK-2.5** **Gegeben** eine Schätzung, **wenn** `km-estimate` die Kundennachricht schreibt, **dann** sagt sie in einfachen Worten, was passiert, was es braucht und was freigegeben werden muss. Sie ordnet jeden Punkt einer Gruppe zu (entschieden · offen bei uns · ungeklärt) und verspricht nichts Ungeprüftes.
-- [ ] **AK-2.6** **Gegeben** ein gemergtes Feature, **wenn** `km-release` läuft, **dann** gibt es eine Abnahme-Liste für den Kunden im Preview, ein `admin-task`-Issue für die Live-Schaltung, einen kurzen Test nach der Live-Schaltung und den Rückweg.
+- [ ] **AK-2.5** **Gegeben** eine Schätzung, **wenn** `km-estimate` die Kundennachricht schreibt, **dann** ist sie eine Kundenfassung nach den Gist-Schreibregeln (AK-5.5): was passiert, was es braucht, was freigegeben werden muss. Sie ordnet jeden Punkt einer Gruppe zu (entschieden · offen bei uns · ungeklärt) und verspricht nichts Ungeprüftes. Stunden und Preise stehen nicht im Gist.
+- [ ] **AK-2.6** **Gegeben** ein gemergtes Feature, **wenn** `km-release` läuft, **dann** gibt es eine Abnahme-Liste für den Kunden im Preview als Kundenfassung nach den Gist-Schreibregeln (AK-5.5), ein `admin-task`-Issue für die Live-Schaltung, einen kurzen Test nach der Live-Schaltung und den Rückweg.
 - [ ] **AK-2.7** **Gegeben** `km-release`, **wenn** der Agent ihn ausführt, **dann** veröffentlicht er nie selbst ein Theme und pusht nie auf ein Live-Theme.
 - [ ] **AK-2.8** **Gegeben** die Issue-Formulare, **wenn** ein Issue angelegt wird, **dann** gibt es „Anfrage“ (Label `anfrage`) und „Entscheidung“ (Label `decision`: Frage, Entscheidung, Begründung, wer, wann, Beleg).
 
@@ -83,6 +85,7 @@ Anlass: Der Skill-Check vom 2026-11-28 fand Lücken (Anfrage aufnehmen, Aufwand 
 - [ ] **AK-5.1** **Gegeben** `docs/prozess.md`, **wenn** man den Ablauf liest, **dann** beginnt er mit Phase 0 „Anfrage“ (`km-intake`, `km-estimate`) und endet mit „Release“ (`km-release`). „Wann voll, wann schlank“ nennt den Weg für Einzel-Features.
 - [ ] **AK-5.2** **Gegeben** `docs/prozess.md`, **wenn** man nach Entscheidungen sucht, **dann** steht dort: Entscheidungen sind Issues mit Label `decision`, PRs nennen die Nummern.
 - [ ] **AK-5.3** **Gegeben** `docs/kunde.md`, **wenn** man eine Kundennachricht schreibt, **dann** stehen dort die Kommunikationsregeln (drei Gruppen, Primärquelle prüfen, Entschiedenes nicht wieder öffnen, eigene Planänderungen als Änderung benennen, keine Schuld, kurz und ohne Fachbegriffe) und die Eingangskanäle Teams, Mail, Slack.
+- [ ] **AK-5.5** **Gegeben** eine Kundenfassung (Rückfragen, Schätzung, Spec, Status, Abnahme), **wenn** sie veröffentlicht wird, **dann** ist sie ein secret Gist über `scripts/publish-kundenfassung.sh` und folgt den Schreibregeln in `docs/kunde.md`: kurze Sätze, Alltagswörter, kein Fachbegriff ohne Erklärung, oben „Was wir von Ihnen brauchen“, Ja/Nein-Fragen wo möglich, keine Preise, Repo-Pfade oder internen Notizen.
 - [ ] **AK-5.4** **Gegeben** das ganze Repo, **wenn** man nach `awork`, `Jira` und `egm` sucht, **dann** kommen sie nur in Nicht-Zielen, in der Historie oder als „nicht verwenden“ vor.
 
 ### 5.6 Querschnitt
@@ -112,11 +115,11 @@ Kein Shopify-Bezug in diesem Epic. Handarbeit außerhalb des Repos:
 
 | # | Frage | Antwort | Wer / Datum |
 |---|-------|---------|-------------|
-| 1 | Gehört `km-project-scan` (nur lokal in `~/.agents/skills`) ins Repo? | | Kevin |
+| 1 | Gehört `km-project-scan` (nur lokal in `~/.agents/skills`) ins Repo? | Ja, ins Repo (AK-1.6) | Kevin, 2026-11-28 |
 
 ## 9. Annahmen
 
-- Kunden brauchen kein GitHub-Konto. Rückfragen und Kundennachrichten werden kopierfertig ausgegeben und von Kevin verschickt.
+- Kunden brauchen kein GitHub-Konto. Sie bekommen einen Gist-Link mit kurzer Begleitnachricht, die Kevin über Teams, Mail oder Slack verschickt.
 - Schätzungen sind intern. Preise gehen nicht in Issues oder Gists.
 - Slack ist privat (eigener Workspace); dort stehen keine Kundendaten, die nicht auch im Issue stehen dürften.
 
@@ -125,3 +128,4 @@ Kein Shopify-Bezug in diesem Epic. Handarbeit außerhalb des Repos:
 | Version | Datum | Änderung |
 |---------|-------|----------|
 | 0.1 | 2026-11-28 | Entwurf nach Skill-Check und Abstimmung mit Kevin |
+| 1.0 | 2026-11-28 | Freigegeben von Kevin (Chat, Claude-Code-Sitzung) mit zwei Ergänzungen: `km-project-scan` ins Repo (AK-1.6), Kundenkommunikation über Gists in einfacher Sprache (AK-2.3, 2.5, 2.6, 5.5) |
