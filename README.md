@@ -10,6 +10,7 @@ Zentrale Quelle für den Spec-Driven-Development-Prozess (SDD) von Kevin Metzdor
 | `docs/agenten.md` | Unterstützte Coding-Agenten: Status, Einrichtung, Besonderheiten |
 | `docs/agenten-test.md` | Konformitätstest: sieben Tests mit Ja/Nein-Kriterien und Ergebnis-Tabelle je Agent |
 | `docs/ci.md` | Einbindung der wiederverwendbaren Theme Check- und Lighthouse-CI |
+| `docs/werkzeuge.md` | GitHub Projects (Skript `setup-project.sh`), Slack als Notiz- und Meldekanal, Entscheidungen als Issues |
 | `skills/km-sdd-spec/assets/spec-vorlage.md` | Vorlage für `docs/specs/<thema>.md` im Projekt-Repo (vorher `docs/spec-vorlage.md`) |
 | `docs/kunde.md` | Kundensicht: Gist als Standard, Freigabeweg, Spec Sprint (Confluence optional) |
 | `skills/km-sdd-spec/assets/confluence-spec-seite.md` | Kundenfassungsvorlage für Gist/Mail/Confluence (Confluence optional; vorher `templates/confluence/spec-seite.md`) |
@@ -53,6 +54,9 @@ GitHub Issues sind der sichtbare SDD-Ablauf: Das Epic-Issue trägt die freigegeb
 
 # 3. Labels im Projekt-Repo anlegen/aktualisieren (benötigt gh CLI, eingeloggt)
 ./scripts/sync-labels.sh owner/repo
+
+# 4. GitHub Project mit Feldern anlegen und verknüpfen (Scope: gh auth refresh -s project)
+./scripts/setup-project.sh owner/repo
 ```
 
 Danach im Projekt-Repo den Abschnitt aus `templates/AGENTS.sdd-section.md` in die `AGENTS.md` übernehmen und auf das Projekt anpassen. `CLAUDE.md` und `GEMINI.md` (legt `apply-templates.sh` an) binden `AGENTS.md` nur ein; Regeln werden ausschließlich in `AGENTS.md` gepflegt.
