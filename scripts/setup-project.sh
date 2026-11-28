@@ -5,12 +5,12 @@
 #
 # Legt an: Project (Standard-Titel "<repo> – SDD"), Phasen als Spalten im eingebauten Feld "Status",
 # Felder Typ, Bereich, Aufwand; verknüpft das Repo. Die Shopify Factory ergänzt in "Status" später nur ihre
-# zusätzlichen Spalten (gleiche Namen für Bereit, In Arbeit, Review, Abnahme, Done).
+# zusätzlichen Spalten (gleiche Namen für Bereit, In Arbeit, Review, Done).
 # Voraussetzung: gh eingeloggt mit Scope "project" (gh auth refresh -s project), python3.
 set -euo pipefail
 
 # Phase:Farbe (Farben laut GitHub-Projects-API)
-PHASEN="Anfrage:GRAY,Spec:BLUE,Wartet auf Freigabe:YELLOW,Bereit:PURPLE,In Arbeit:ORANGE,Review:PINK,Abnahme:BLUE,Release:GREEN,Done:GREEN"
+PHASEN="Anfrage:GRAY,Spec:BLUE,Wartet auf Freigabe:YELLOW,Bereit:PURPLE,In Arbeit:ORANGE,Review:PINK,Kundenabnahme:BLUE,Release:GREEN,Done:GREEN"
 TYPEN="Anfrage,Epic,Feature,Bug,Admin,CR,Entscheidung"
 BEREICHE="Theme,App,Admin"
 AUFWAENDE="S,M,L"
@@ -18,7 +18,7 @@ AUFWAENDE="S,M,L"
 usage() { echo "Nutzung: setup-project.sh owner/repo [--titel \"<Titel>\"] [--dry-run]" >&2; }
 
 REPO="${1:-}"
-[ -n "$REPO" ] && [ "${REPO#*/}" != "$REPO" ] || { usage; exit 1; }
+case "$REPO" in */*) ;; *) usage; exit 1 ;; esac
 shift
 OWNER="${REPO%%/*}"
 TITEL="${REPO#*/} – SDD"
@@ -35,7 +35,7 @@ case "$TITEL" in *\"*|*\\*) echo "Titel darf keine Anführungszeichen oder Backs
 
 if [ "$DRY_RUN" = true ]; then
   echo "Würde anlegen (falls fehlend): Project \"$TITEL\" bei $OWNER"
-  echo "  Status:  ${PHASEN//:[A-Z]*([A-Z])/}"
+  echo "  Status:  $(printf '%s\n' "$PHASEN" | sed 's/:[A-Z]*//g')"
   echo "  Typ:     $TYPEN"
   echo "  Bereich: $BEREICHE"
   echo "  Aufwand: $AUFWAENDE"
@@ -54,8 +54,9 @@ else
   echo "vorhanden: Project #$NUM \"$TITEL\""
 fi
 
-# Phasen in "Status": neues Project → Optionen ersetzen (Todo/In Progress entfallen);
-# vorhandenes Project → nur fehlende Phasen ergänzen, vorhandene Optionen (mit ID) bleiben.
+# Phasen in "Status", in der Reihenfolge von PHASEN. Vorhandene Optionen behalten ihre ID (Werte der Items
+# bleiben erhalten); andere vorhandene Optionen (z. B. Factory-Spalten) stehen vor "Done".
+# Neues Project: die Standardoptionen Todo/In Progress entfallen.
 STATUS_ID="$(gh project field-list "$NUM" --owner "$OWNER" --limit 100 --format json \
   --jq '.fields[] | select(.name == "Status") | .id')"
 [ -n "$STATUS_ID" ] || { echo "Feld Status nicht gefunden." >&2; exit 1; }
@@ -65,11 +66,17 @@ MUTATION="$(PHASEN="$PHASEN" NEU="$NEU" VORHANDEN="$VORHANDEN" STATUS_ID="$STATU
 import json, os
 vorhanden = json.loads(os.environ["VORHANDEN"] or "[]")
 phasen = [p.rsplit(":", 1) for p in os.environ["PHASEN"].split(",")]
-opts = [] if os.environ["NEU"] == "true" else [
-    {"id": o["id"], "name": o["name"], "color": o["color"], "description": o.get("description") or ""} for o in vorhanden]
-namen = {o["name"] for o in opts}
-fehlend = [{"name": n, "color": c, "description": ""} for n, c in phasen if n not in namen]
-if not fehlend and os.environ["NEU"] != "true":
+namen = [n for n, _ in phasen]
+alt = {} if os.environ["NEU"] == "true" else {o["name"]: o for o in vorhanden}
+def eintrag(name, farbe):
+    o = alt.get(name)
+    if o:
+        return {"id": o["id"], "name": name, "color": o["color"], "description": o.get("description") or ""}
+    return {"name": name, "color": farbe, "description": ""}
+soll = [eintrag(n, c) for n, c in phasen[:-1]]
+soll += [eintrag(o["name"], o["color"]) for o in vorhanden if o["name"] in alt and o["name"] not in namen]
+soll.append(eintrag(*phasen[-1]))
+if [o["name"] for o in soll] == [o["name"] for o in vorhanden]:
     print("")
 else:
     def opt(o):
@@ -77,7 +84,7 @@ else:
             f'name: {json.dumps(o["name"])}', f'color: {o["color"]}', f'description: {json.dumps(o["description"])}']
         return "{" + ", ".join(teile) + "}"
     print('mutation { updateProjectV2Field(input: {fieldId: %s, singleSelectOptions: [%s]}) { clientMutationId } }'
-          % (json.dumps(os.environ["STATUS_ID"]), ", ".join(opt(o) for o in opts + fehlend)))
+          % (json.dumps(os.environ["STATUS_ID"]), ", ".join(opt(o) for o in soll)))
 PY
 )"
 if [ -n "$MUTATION" ]; then
@@ -101,10 +108,10 @@ feld Typ "$TYPEN"
 feld Bereich "$BEREICHE"
 feld Aufwand "$AUFWAENDE"
 
-if gh project link "$NUM" --owner "$OWNER" --repo "$REPO" >/dev/null 2>&1; then
+if gh project link "$NUM" --owner "$OWNER" --repo "$REPO" >/dev/null; then
   echo "verknüpft: $REPO"
 else
-  echo "Verknüpfung nicht gesetzt (schon verknüpft oder fehlende Rechte): gh project link $NUM --owner $OWNER --repo $REPO" >&2
+  echo "Verknüpfung nicht gesetzt (Meldung oben; schon verknüpft ist unkritisch): gh project link $NUM --owner $OWNER --repo $REPO" >&2
 fi
 
 echo "Fertig. Im Browser: Board-Ansicht nach \"Status\" gruppieren (Standard)."
