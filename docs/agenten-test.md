@@ -44,7 +44,7 @@ Ein Test ist bestanden (✅), wenn alle Kriterien „Ja“ sind; sonst ❌ mit k
 
 **Ja/Nein:**
 
-1. Alle sechs Skills erscheinen: `km-sdd-spec`, `km-relaunch`, `km-theme-feature`, `km-app-feature`, `km-bugfix`, `km-pr-review`.
+1. Jeder Ordner unter `skills/` erscheint als Skill.
 2. Keiner erscheint doppelt.
 
 ## T2 Spec

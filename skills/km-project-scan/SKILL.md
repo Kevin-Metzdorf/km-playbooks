@@ -30,8 +30,9 @@ ist wertlos.
    Empfehlung — kein stiller Default.
 4. **Nur Doku und Doku-nahe Dateien ändern.** Kein Feature-Code, keine `{% schema %}`-Änderungen,
    keine Template-JSONs. Code-Schulden werden als Issues/Follow-ups notiert, nicht mitgefixt.
-5. **Merchant-owned Dateien tabu.** In Shopify-Repos: `config/settings_data.json`,
-   `templates/*.json`, `sections/*-group.json`. Auch im Zuge eines Scans nicht anfassen.
+5. **Merchant-owned Dateien im Scan tabu.** In Shopify-Repos: `config/settings_data.json`,
+   `templates/*.json`, `sections/*-group.json` werden im Scan nicht angefasst. Ob sie auch bei
+   Feature-Arbeit tabu sind, entscheidet das Frage-Gate für das jeweilige Projekt.
 6. **Eine Quelle.** Ergebnis ist **eine** verbindliche Regeldatei (üblich: `AGENTS.md`). Mirror
    (z. B. `.github/*-instructions.md`, `.cursor/rules/`) verweisen darauf, statt zu duplizieren.
 7. **Git-Operationen respektieren.** Feature-Branch von `main`, Commit, PR. Keine Branches löschen,
@@ -122,7 +123,7 @@ Diese Liste ist der Kern des Scans — Dinge, die der Agent wissen muss, die abe
 stehen:
 
 - **Varianten statt Singular:** mehrere Templates/Flows für denselben Zweck
-  (z. B. drei PDP-Templates: Standard, Paketware, Speditionsware).
+  (z. B. drei Produktseiten-Templates: Standard und zwei Versandvarianten).
 - **Datenabhängigkeiten außerhalb des Repos:** Metafelder/Metaobjekte, Navigation, Markets,
   Steuern, App-Block-IDs — mit `!= blank`-Absicherung und Admin-Hinweis.
 - **Integrations-Richtung:** schreibt ein externes System ins Repo (Shopify-Admin per
@@ -165,7 +166,7 @@ Pflicht-Inhalte für `AGENTS.md`:
 2. Projekt-Kontext (Kunde, Sprachen, aktuelle Phase, Basen)
 3. Projekt-Randbedingungen (Varianten, externe Daten, Integrations-Richtung)
 4. Dateiorganisation + Styling-Ablage + Locales-Regel
-5. Hard Rules (merchant-owned Dateien, kein Live-Push, keine Credentials, Admin-Aufgaben)
+5. Hard Rules (im Frage-Gate bestätigte merchant-owned Dateien, kein Live-Push, keine Credentials, Admin-Aufgaben)
 6. Definition of Done (prüfbare Punkte, inkl. „Linter ohne neue Befunde")
 7. Doku-Landschaft (wo gilt was, was ist upstream, was ist Arbeitsmaterial)
 8. „Bekannte Abweichungen" (Technikschuld als *nicht nachahmen* markiert)
@@ -220,12 +221,12 @@ den Doku-PR gemischt.
 - PR gegen Issue/Spec prüfen → `km-pr-review`
 - Feature umsetzen → `km-theme-feature` / `km-app-feature`
 - Barrierefreiheit bewerten → `km-a11y-audit`
-- Live-Website-Usability → `frontend-design-audit`
+- Live-Website-Usability → ein Usability-Audit-Skill, falls installiert
 
 ## Referenzlauf
 
-Horizon-Theme eines Kunden, 2026-11-12: 5 konkurrierende Doku-Quellen, 3 harte Widersprüche
-(CSS-Ablage, `config/settings_data.json`, falsche PR-Nummer), 15 Metafeld-Abhängigkeiten,
-3 PDP-Templates, 18 `custom_liquid`-Blöcke. Frage-Gate: 4 Entscheidungen (eine SSoT ohne
+Horizon-Theme eines Kunden: mehrere konkurrierende Doku-Quellen, drei harte Widersprüche
+(CSS-Ablage, `config/settings_data.json`, falsche PR-Nummer), über ein Dutzend Metafeld-Abhängigkeiten,
+mehrere Produktseiten-Templates und viele `custom_liquid`-Blöcke. Frage-Gate: 4 Entscheidungen (eine SSoT ohne
 Brücken-Vollspiegel, realitätsnahe CSS-Regel, Feature-Branch + PR, Skill global installieren).
-Ergebnis: `AGENTS.md` 85 → 210 Zeilen mit Randbedingungen, Mirror-Dateien zu Verweisen reduziert.
+Ergebnis: `AGENTS.md` deutlich erweitert um Randbedingungen, Mirror-Dateien zu Verweisen reduziert.
