@@ -1,0 +1,40 @@
+name: Entscheidung
+description: Eine getroffene Entscheidung mit Begründung und Beleg festhalten. PRs nennen die Nummer.
+title: "[Entscheidung] "
+labels: ["decision"]
+body:
+  - type: textarea
+    id: frage
+    attributes:
+      label: Frage
+    validations:
+      required: true
+  - type: textarea
+    id: entscheidung
+    attributes:
+      label: Entscheidung
+    validations:
+      required: true
+  - type: textarea
+    id: begruendung
+    attributes:
+      label: Begründung und verworfene Alternativen
+  - type: input
+    id: wer
+    attributes:
+      label: Entschieden von / am
+      placeholder: "Name, JJJJ-MM-TT"
+    validations:
+      required: true
+  - type: input
+    id: beleg
+    attributes:
+      label: Beleg
+      description: Mail-Datum, Gist-Kommentar, Gesprächsnotiz oder Link. Slack-Notizen nur als Hinweis, der Beleg steht hier.
+    validations:
+      required: true
+  - type: input
+    id: betrifft
+    attributes:
+      label: Betrifft
+      placeholder: "#12, docs/specs/<thema>.md v1.0"

@@ -1,0 +1,54 @@
+name: Anfrage
+description: Neue Kundenanfrage aus Teams, Mail oder Slack, noch nicht eingeordnet (km-intake).
+title: "[Anfrage] "
+labels: ["anfrage"]
+body:
+  - type: dropdown
+    id: quelle
+    attributes:
+      label: Quelle
+      options: ["Teams", "Mail", "Slack", "Gespräch"]
+    validations:
+      required: true
+  - type: input
+    id: datum
+    attributes:
+      label: Eingang am
+      placeholder: JJJJ-MM-TT
+    validations:
+      required: true
+  - type: input
+    id: absender
+    attributes:
+      label: Absender-Rolle
+      description: Rolle, nicht Name oder Kontaktdaten.
+      placeholder: Inhaber, Marketing, Agentur des Kunden
+  - type: textarea
+    id: zusammenfassung
+    attributes:
+      label: Anfrage sinngemäß
+      description: 2–4 Sätze. Keine privaten Kontaktdaten oder personenbezogenen Daten.
+    validations:
+      required: true
+  - type: textarea
+    id: ziel
+    attributes:
+      label: Ziel des Kunden
+      description: Was soll erreicht werden – nicht nur, welche Lösung beschrieben wurde.
+  - type: textarea
+    id: vorbild
+    attributes:
+      label: Vorbild-Shop (falls „wie auf Shop X“)
+      value: "- URL: \n- Beobachtetes Verhalten: \n- Theme-Code oder App (Beleg / ungeprüft): \n- Seiten und Geräte: "
+  - type: dropdown
+    id: einordnung
+    attributes:
+      label: Einordnung
+      options: ["Bug", "Feature", "Change Request", "Beratung", "Admin", "noch offen"]
+    validations:
+      required: true
+  - type: textarea
+    id: weiter
+    attributes:
+      label: Rückfragen und nächster Schritt
+      value: "- Kundenfassung (Gist-Link, Stand): \n- Nächster Skill: "
