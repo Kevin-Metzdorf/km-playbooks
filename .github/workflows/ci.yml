@@ -26,6 +26,14 @@ jobs:
       - name: Lint shell scripts
         run: docker run --rm -v "$GITHUB_WORKSPACE:/repo" -w /repo koalaman/shellcheck:v0.10.0 scripts/*.sh
 
+  selbsttest:
+    name: selbsttest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self-test of script logic
+        run: python3 scripts/status-optionen.py --selbsttest
+
   skills:
     name: skills
     runs-on: ubuntu-latest

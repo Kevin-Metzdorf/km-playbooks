@@ -62,31 +62,8 @@ STATUS_ID="$(gh project field-list "$NUM" --owner "$OWNER" --limit 100 --format 
 [ -n "$STATUS_ID" ] || { echo "Feld Status nicht gefunden." >&2; exit 1; }
 VORHANDEN="$(gh api graphql -f query="query { node(id: \"$STATUS_ID\") { ... on ProjectV2SingleSelectField { options { id name color description } } } }" \
   --jq '.data.node.options')"
-MUTATION="$(PHASEN="$PHASEN" NEU="$NEU" VORHANDEN="$VORHANDEN" STATUS_ID="$STATUS_ID" python3 - <<'PY'
-import json, os
-vorhanden = json.loads(os.environ["VORHANDEN"] or "[]")
-phasen = [p.rsplit(":", 1) for p in os.environ["PHASEN"].split(",")]
-namen = [n for n, _ in phasen]
-alt = {} if os.environ["NEU"] == "true" else {o["name"]: o for o in vorhanden}
-def eintrag(name, farbe):
-    o = alt.get(name)
-    if o:
-        return {"id": o["id"], "name": name, "color": o["color"], "description": o.get("description") or ""}
-    return {"name": name, "color": farbe, "description": ""}
-soll = [eintrag(n, c) for n, c in phasen[:-1]]
-soll += [eintrag(o["name"], o["color"]) for o in vorhanden if o["name"] in alt and o["name"] not in namen]
-soll.append(eintrag(*phasen[-1]))
-if [o["name"] for o in soll] == [o["name"] for o in vorhanden]:
-    print("")
-else:
-    def opt(o):
-        teile = ([f'id: {json.dumps(o["id"])}'] if "id" in o else []) + [
-            f'name: {json.dumps(o["name"])}', f'color: {o["color"]}', f'description: {json.dumps(o["description"])}']
-        return "{" + ", ".join(teile) + "}"
-    print('mutation { updateProjectV2Field(input: {fieldId: %s, singleSelectOptions: [%s]}) { clientMutationId } }'
-          % (json.dumps(os.environ["STATUS_ID"]), ", ".join(opt(o) for o in soll)))
-PY
-)"
+MUTATION="$(PHASEN="$PHASEN" NEU="$NEU" VORHANDEN="$VORHANDEN" STATUS_ID="$STATUS_ID" \
+  python3 "$(dirname "${BASH_SOURCE[0]}")/status-optionen.py")"
 if [ -n "$MUTATION" ]; then
   gh api graphql -f query="$MUTATION" >/dev/null
   echo "gesetzt: Phasen im Feld Status"
