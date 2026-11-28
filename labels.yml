@@ -51,7 +51,7 @@
   description: Factory – geprüft und freigegeben, wartet auf Platz
 - name: factory:working
   color: "f9a03f"
-  description: Factory – in Arbeit (Plan, Umsetzung, Tests)
+  description: Factory – in Arbeit (Architektur, Umsetzung, Tests)
 - name: factory:accepting
   color: "1d76db"
   description: Factory – unabhängige Abnahme läuft

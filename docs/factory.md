@@ -34,11 +34,11 @@ Die Factory nutzt das eingebaute Feld `Status` des Projects, das `setup-project.
 | `factory:new` | Neu | Übergeben, noch nicht geprüft | Factory |
 | `factory:checking` | In Prüfung | Kriterien bzw. Bug-Beschreibung werden geprüft | Factory |
 | `factory:question` | Rückfrage | Frage als Kommentar im Issue | **Mensch**: im Issue antworten |
-| `factory:rejected` | Abgelehnt | So nicht baubar | **Mensch**: Kriterien überarbeiten (`km-change-request`, wenn die Spec betroffen ist) |
+| `factory:rejected` | Abgelehnt | So nicht baubar | **Mensch**: Kriterien überarbeiten (`km-change-request`, wenn die Spec betroffen ist), danach im Issue kommentieren – erst der Kommentar startet die neue Prüfung |
 | `factory:approved` | Bereit | Geprüft, wartet auf einen freien Platz | Factory |
-| `factory:working` | In Arbeit | Plan, Umsetzung, Tests (Feld `Schritt` zeigt den genauen Schritt) | Factory |
+| `factory:working` | In Arbeit | Architektur, Umsetzung, Tests (Feld `Schritt` zeigt den genauen Schritt) | Factory |
 | `factory:accepting` | Abnahme | Unabhängiger Agent testet den PR | Factory |
-| `factory:review` | Review | PR mit Checks, Screenshots, Annahmen ist bereit | **Mensch**: Review und Merge |
+| `factory:review` | Review | PR mit Checks, Screenshots, Annahmen ist bereit | **Mensch**: Review und Merge. Review-Anmerkungen in den PR schreiben: Ein Kommentar im Issue gilt als Änderungswunsch und startet einen neuen Bau |
 | `factory:done` | Done | Gemergt | – |
 | `factory:failed` | Fehlgeschlagen | Technisch hängen geblieben | **Mensch**: Kommentar startet neuen Versuch |
 
@@ -48,6 +48,7 @@ Benachrichtigung in Slack (siehe `docs/werkzeuge.md`): `/github subscribe owner/
 
 - Die Kriterien sind der Vertrag. Änderungen nur über den normalen Spec-Weg (`km-change-request`), nie nebenbei im laufenden Factory-Issue.
 - Die Factory baut nur Code. Admin-Arbeit legt sie als `admin-task`-Issue an; die bleibt beim Menschen.
-- Nie Live-Theme, kein `shopify app deploy`, keine Kundendaten: Diese Regeln stehen fest im Playbook des Runners.
+- Nie Live-Theme, `shopify app deploy` nur nach ausdrücklicher Freigabe im Issue, keine Kundendaten: Diese Regeln stehen fest im Playbook des Runners.
+- Als Antwort zählt nur ein Kommentar von Nutzern, die in der Factory-Config als `allowedUsers` stehen.
 - Review-Gate: Die unabhängige Abnahme der Factory plus das Review durch den Menschen im PR erfüllen das Review-Gate aus `docs/prozess.md`. Gemergt wird nur vom Menschen.
 - Nach dem Merge geht es mit `km-release` weiter (Theme) – die Factory veröffentlicht nichts.

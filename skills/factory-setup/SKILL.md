@@ -8,8 +8,8 @@ compatibility: "git, gh CLI, Shopify CLI. Zugriff auf den Factory-Server für di
 # Projekt-Repo für die Shopify Factory einrichten
 
 Bereitet ein Shopify-Projekt-Repo so vor, dass die Factory daraus arbeiten kann: Pflicht-Checks
-in `.factory/setup.json`, CI-Grundlage, Voraussetzungen. Spez, Epic und Labels übernimmt der
-km-SDD-Prozess (km-sdd-spec, sync-labels.sh) – das hier ist die technische Factory-Einrichtung.
+in `.factory/setup.json`, CI-Grundlage, Labels, Board, Voraussetzungen. Spec und Epic entstehen im
+SDD-Prozess (km-sdd-spec) – das hier ist die technische Factory-Einrichtung.
 
 ## Voraussetzungen prüfen (sonst stoppen und dem Nutzer sagen)
 
@@ -51,7 +51,7 @@ ergänzen (z. B. `"prettier": "prettier --check ."`).
   }
 }
 ```
-Nur Checks eintragen, die im Repo auch existieren; jede Datei/kein Check ist Pflicht – die
+Nur Checks eintragen, die im Repo auch existieren. Jeder eingetragene Check ist Pflicht – die
 Factory akzeptiert einen Bau nur mit grünen Checks.
 
 ## 3. CI-Grundlage (Theme)
@@ -66,14 +66,15 @@ Pflicht-Check auf `main`. Für Apps die vorhandene CI prüfen, nichts doppeln.
   `factory`-Labels voraus, dass `labels.yml` aktuell ist).
 - Board: `./scripts/setup-project.sh owner/repo` im Playbook-Checkout (Phasen als Spalten im Feld
   `Status`). Die Factory ergänzt beim ersten Start dort nur ihre zusätzlichen Spalten (`Neu`,
-  `In Prüfung`, `Rückfrage`, `Abgelehnt`, `Fehlgeschlagen`) und das Feld `Schritt`. Project-Nummer
+  `In Prüfung`, `Rückfrage`, `Abgelehnt`, `Abnahme`, `Fehlgeschlagen`) und das Feld `Schritt`. Project-Nummer
   in der Factory-Config eintragen.
 
 ## 5. Server-Seite
 
 - Repo in der Factory-Config eintragen (auf dem VPS, im Checkout des Factory-Repos): `./scripts/add-repo.sh owner/repo`.
-- Secrets auf dem VPS in `/etc/shopify-factory/secrets.env`: `SHOP_STORE`,
-  `SHOPIFY_CLI_THEME_TOKEN` bzw. `SHOP_ADMIN_TOKEN` (nur Dev-Store), optional `SHOP_PASSWORD`.
+- Secrets auf dem VPS in `/etc/shopify-factory/secrets.env`: `SHOP_STORE`, `SHOP_ADMIN_TOKEN`
+  (nur Dev-Store), optional `SHOP_PASSWORD`. `SHOPIFY_CLI_THEME_TOKEN` reicht der Runner derzeit
+  nicht in den Job-Container weiter; nicht allein verwenden.
 - Danach: `systemctl restart shopify-factory`.
 
 ## Abschluss

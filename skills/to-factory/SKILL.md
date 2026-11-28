@@ -2,7 +2,7 @@
 name: to-factory
 description: Übergibt ein freigegebenes, spezifiziertes GitHub-Issue an die Shopify Factory (Label factory setzen), die es unbeaufsichtigt prüft, baut und abnehmen lässt. Verwenden, wenn ein Issue nummerierte Akzeptanzkriterien hat, freigegeben ist und das Repo für die Factory eingerichtet ist. Nicht für Issues mit needs-spec oder needs-approval und nicht für die Einrichtung (factory-setup).
 license: MIT
-compatibility: "gh CLI oder GitHub-MCP, git. Shopify Factory auf eigenem Server (Runner im Repo ShopifyFactory)."
+compatibility: "gh CLI oder GitHub-MCP, git. Shopify Factory auf eigenem Server (Runner im Repo km-shopify-factory)."
 ---
 
 # An die Shopify Factory übergeben
@@ -26,8 +26,8 @@ abnehmen. Merge entscheidet immer der Mensch.
 2. **Spec auf main:** falls `Spec: docs/specs/...` im Issue steht, prüfen dass die Datei auf
    `origin/main` existiert und den Kriterien entspricht (`git fetch origin && git show
    origin/main:docs/specs/<datei>.md | head`). Abweichung → Hinweis, erst Spec/Kriterien angleichen.
-3. **Doppelte Übergabe vermeiden:** `gh issue list -R <repo> --label factory --state open
-   --search "<nr>"` – ist das Issue schon bei der Factory, nur den Link zeigen.
+3. **Doppelte Übergabe vermeiden:** Hat das Issue aus Schritt 1 schon `factory` oder ein
+   `factory:*`-Label, ist es bei der Factory – nur den Link zeigen.
 4. **Label setzen:** `gh issue edit <nr> -R <repo> --add-label factory`.
 5. **Rückmeldung:** „Issue #<nr> ist bei der Factory. Prüfung läuft, Fortschritt siehst du am
    Label `factory:<status>` bzw. am Board. Rückfragen der Factory beantwortest du als Kommentar
