@@ -11,6 +11,7 @@ Zentrale Quelle für den Spec-Driven-Development-Prozess (SDD) von Kevin Metzdor
 | `docs/agenten-test.md` | Konformitätstest: sieben Tests mit Ja/Nein-Kriterien und Ergebnis-Tabelle je Agent |
 | `docs/ci.md` | Einbindung der wiederverwendbaren Theme Check- und Lighthouse-CI |
 | `docs/werkzeuge.md` | GitHub Projects (Skript `setup-project.sh`), Slack als Notiz- und Meldekanal, Entscheidungen als Issues |
+| `docs/factory.md` | Shopify Factory im Ablauf: wann Factory, Labels und Board-Spalten, wer wann dran ist |
 | `skills/km-sdd-spec/assets/spec-vorlage.md` | Vorlage für `docs/specs/<thema>.md` im Projekt-Repo (vorher `docs/spec-vorlage.md`) |
 | `docs/kunde.md` | Kundensicht: Gist als Standard, Freigabeweg, Spec Sprint (Confluence optional) |
 | `skills/km-sdd-spec/assets/confluence-spec-seite.md` | Kundenfassungsvorlage für Gist/Mail/Confluence (Confluence optional; vorher `templates/confluence/spec-seite.md`) |
@@ -40,6 +41,8 @@ GitHub Issues sind der sichtbare SDD-Ablauf: Das Epic-Issue trägt die freigegeb
 | `km-tech-analysis` | Aufgabe vor der Umsetzung per Expertenblick schärfen: Methoden, Rohmaterial, Werkzeuge und Prüfinstanzen in die Aufgabenstellung einarbeiten (automatisch beim Schärfen von Aufgaben, auch manuell per `/km-tech-analysis`) |
 | `km-change-request` | Kundenwunsch gegen freigegebene Spec: CR prüfen, Aufwand/Termin bewerten, CR-Issue + Freigabe, Spec aktualisieren |
 | `km-release` | Gemergte Änderung live bringen: Abnahme im Preview (Gist), Live-Schaltung als `admin-task`, kurzer Test danach, Rückweg |
+| `factory-setup` | Projekt-Repo einmalig für die Shopify Factory einrichten (`.factory/setup.json`, CI, Labels, Board, Server-Zuordnung) |
+| `to-factory` | Freigegebenes Issue mit nummerierten Kriterien an die Factory übergeben (Label `factory`) |
 | `km-a11y-audit` | Zeitboxiertes Barrierefreiheits-Audit (WCAG 2.2 AA) für ein Theme: Repo-Code, dann Live-URL, Bericht mit Kunden- und Rohfassung |
 | `km-project-scan` | Belegter Repo-Scan vor der Arbeit: Randbedingungen erheben, Konfliktmatrix Doku ↔ Code, `AGENTS.md` nach Frage-Gate nachziehen |
 
