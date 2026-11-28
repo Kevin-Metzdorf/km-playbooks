@@ -109,7 +109,7 @@ Kein Shopify-Bezug in diesem Epic. Handarbeit außerhalb des Repos:
 - Die Sperrliste von `check-skills.sh` kann werkzeugspezifische Begriffe in den Factory-Skills melden (z. B. Kimi). Dann werden die Skills neutral formuliert.
 - `gh project` braucht den Scope `project` (`gh auth refresh -s project`).
 - Der Factory-Runner auf `main` von `ShopifyFactory` arbeitet mit GitHub Issues. Die awork-Fassung liegt archiviert auf `archive/awork-umstellung-2026-11-28` und wird nicht fortgeführt.
-- Laufende Projekte (z. B. Lüttje Lage mit awork) behalten ihren Weg bis zum nächsten Projektstart.
+- Laufende Projekte (z. B. solche mit awork) behalten ihren Weg bis zum nächsten Projektstart.
 
 ## 8. Offene Fragen
 
