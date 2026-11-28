@@ -31,6 +31,7 @@ Reviewer ist eine Person oder ein beliebiger Agent. Ein Review durch Mensch oder
 - **Theme:** Locales statt harter Texte, Schema-Defaults, Bild-Handling, Barrierefreiheit, unnötiges JS/CSS.
 - **App:** `userErrors` ausgewertet, Scopes, Paginierung, Fehler-/Lade-/Leerzustände, keine Secrets im Code.
 - **Admin-Abhängigkeiten** im PR benannt.
+- **Entscheidungen:** Stützt sich der PR auf eine Entscheidung, nennt er das Entscheidungs-Issue (Label `decision`).
 - **Prüfnachweis:** Preview-Link, Screenshots, Checks grün.
 
 Keine Stil-Kleinigkeiten melden, die ein Linter abdeckt.

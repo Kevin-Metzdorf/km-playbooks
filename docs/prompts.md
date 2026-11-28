@@ -47,7 +47,7 @@ Komfort im km-playbooks-Checkout: ./scripts/publish-kundenfassung.sh \
 ```
 Nutze km-sdd-spec. Fasse <Audit / offene Punkte / Status> für den Kunden als Markdown zusammen
 (ohne interne Notizen, Repo-Pfade, Tokens) und veröffentliche es als secret Gist
-„<Kunde/Projekt> – <Thema/Art> · Stand <JJJJ-MM-TT>“. Link per Mail an den Kunden.
+„<Kunde/Projekt> – <Thema/Art> · Stand <JJJJ-MM-TT>“. Link mit kurzer Begleitnachricht über den Kanal des Kunden (Teams, Mail oder Slack).
 Kein public Gist; bei vertraulichen Inhalten PDF/Mail.
 ```
 
@@ -64,10 +64,10 @@ den Spec-Text im Epic mit derselben Version aktualisieren. Noch keine Umsetzungs
 
 ```
 Nutze km-sdd-spec. Kunde hat die Spec docs/specs/<thema>.md freigegeben:
-Version <x>, von <Name>, am <Datum>, Nachweis <Gist-URL + Stand/Revision, Mail-Datum mit Link oder Confluence-Link (optional)>.
+Version <x>, von <Name>, am <Datum>, Nachweis <Gist-URL + Stand/Revision, Mail-Datum mit Link, Wortlaut aus Teams/Slack mit Datum und Absender-Rolle oder Confluence-Link (optional)>.
 Trage wer, wann, Version und Nachweis ins Epic #<nr> ein und setze dessen Status im Project auf „Bereit“.
 Steht der Spec-Text noch nicht vollständig im Epic, trage ihn dort ein (Abschnitte 1–10, mit Version).
-Der Nachweis kann per Mail, Gist-Kommentar oder in Confluence (optional) entstanden sein. Noch keine Umsetzungs-Issues anlegen.
+Der Nachweis kann per Teams, Mail, Slack, Gist-Kommentar oder in Confluence (optional) entstanden sein. Noch keine Umsetzungs-Issues anlegen.
 ```
 
 ## Spec freigegeben → Issues

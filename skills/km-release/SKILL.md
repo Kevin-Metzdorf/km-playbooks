@@ -43,12 +43,13 @@ Schreibregeln:
 
 Veröffentlichen mit dem Skript `publish-kundenfassung.sh` des Playbooks (`--kunde --thema --version --datei`; prüft interne Marker und legt einen secret Gist an). Ohne Skript: `gh gist create --secret --desc "<Kunde/Projekt> – <Thema> · Stand <JJJJ-MM-TT> · v<Version>" <datei>`. Nie public. Dazu eine Begleitnachricht von 2–3 Sätzen mit dem Link, die der Nutzer über den Kanal des Kunden (Teams, Mail, Slack) verschickt.
 
+- Status im Project auf „Kundenabnahme“ setzen (falls vorhanden), sobald die Abnahme-Liste verschickt ist.
 - Abnahme-Nachweis im Feature-Issue eintragen: wer, wann, Wortlaut bzw. Beleg. Kommt die Abnahme über Teams oder Slack, Wortlaut, Datum und Absender-Rolle ins Issue übernehmen; dann ist das Issue der Beleg.
 - Rückmeldung mit Fehler → `km-bugfix`; neuer Wunsch → `km-change-request`.
 
 ## 4. Veröffentlichung als `admin-task`
 
-Issue (Label `admin-task`) mit:
+Status des Feature-Issues auf „Release“ setzen (falls vorhanden). Issue (Label `admin-task`) mit:
 - Welches Theme veröffentlicht wird (Name und ID des Duplikats), welche PRs bzw. welcher Commit darin steckt.
 - Wer veröffentlicht (Kunde, oder der Nutzer nach schriftlicher Freigabe) und wann.
 - Rückweg: das bisherige Live-Theme (Name, ID) bleibt unverändert in der Theme-Bibliothek.
@@ -61,7 +62,7 @@ Innerhalb einer Stunde, im Live-Shop, ohne Bestellung abzuschicken:
 - Startseite, eine Kollektion, eine betroffene Produktseite, Warenkorb, Weg zur Kasse.
 - Jedes Akzeptanzkriterium der Änderung einmal, Handy und Desktop.
 - Browser-Konsole ohne neue Fehler.
-Ergebnis als Kommentar im `admin-task`-Issue.
+Ergebnis als Kommentar im `admin-task`-Issue. Danach Status des Feature-Issues auf „Done“.
 
 ## 6. Rückweg
 

@@ -15,7 +15,7 @@ abnehmen. Merge entscheidet immer der Mensch.
 
 - Issue hat **nummerierte Akzeptanzkriterien** (AK-x, Gegeben/Wenn/Dann), einzeln mit Ja/Nein prüfbar.
 - Keine Labels `needs-spec` oder `needs-approval`; bei Kundenarbeit liegt die Freigabe dokumentiert
-  im Epic (wer, wann, Version, Beleg).
+  im Epic bzw. beim Einzel-Feature im Feature-Issue (wer, wann, Version, Beleg).
 - `AGENTS.md` existiert im Repo (Stack, Konventionen, Prüf-Befehle) – sonst zuerst `factory-setup`.
 - Optional aber empfohlen: Zeile `Spec: docs/specs/<thema>.md` im Issue-Text.
 

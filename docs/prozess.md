@@ -16,7 +16,7 @@ Der Ablauf hängt nicht an einem Werkzeug. Welche Coding-Agenten unterstützt si
 
 | # | Phase | Frage | Artefakt | Gate | Skill |
 |---|-------|-------|----------|------|-------|
-| 0 | Anfrage | Was will der Kunde, was ist es? | Anfrage-Issue, Rückfragen als Gist, interne Schätzung, Kundenfassung der Schätzung | Eingeordnet (Bug · Feature · CR · Beratung · Admin), Schätzung vom Kunden freigegeben | `km-intake`, `km-estimate` |
+| 0 | Anfrage | Was will der Kunde, was ist es? | Anfrage-Issue, Rückfragen als Gist, interne Schätzung, Kundenfassung der Schätzung | Eingeordnet (Bug · Feature · CR · Beratung · Admin); bei Feature und CR Schätzung vom Kunden freigegeben | `km-intake`, `km-estimate` |
 | 1 | Anforderung | Warum, was grob? | Epic-Issue | Ziel, Nicht-Ziele, Erfolgsmessung schriftlich | `km-sdd-spec` |
 | 2 | Spezifikation | Was genau? | `docs/specs/<thema>.md` + Feature-Issues | Jedes Kriterium mit Ja/Nein prüfbar | `km-sdd-spec` |
 | 3 | Klärung & Freigabe | Eindeutig und abgenommen? | Spec v1.0 + Epic-Issue mit vollständigem Spec-Text + Kundenfassung als secret Gist + Freigabe-Nachweis | Dokumentierte Freigabe im Epic (wer, wann, Version, Beleg: Gist-URL + Stand, Mail-Datum oder Link) | `km-sdd-spec` |
@@ -35,7 +35,7 @@ Secrets und Branch-Regel: [`docs/ci.md`](ci.md).
 | Aufgabe | Vorgehen | Skill |
 |---------|----------|-------|
 | Relaunch, neue App, Checkout-/Admin-Extension | Voller Prozess, Spec-Dokument, alle Gates | `km-relaunch`, `km-app-feature` |
-| Einzel-Feature aus einer Kundenanfrage („wie auf Shop X“) | Anfrage → Schätzung → Feature-Issue mit Kriterien → Umsetzung (selbst oder Factory) → Review → Release | `km-intake`, `km-estimate`, `km-theme-feature` oder `to-factory`, `km-pr-review`, `km-release` |
+| Einzel-Feature aus einer Kundenanfrage („wie auf Shop X“) | Anfrage → Schätzung → Freigabe → Feature-Issue mit nummerierten Kriterien und Freigabe-Nachweis (`km-estimate` Abschnitt 5) → Umsetzung (selbst oder Factory) → Review → Release | `km-intake`, `km-estimate`, `km-theme-feature` oder `to-factory`, `km-pr-review`, `km-release` |
 | Neue Section / neues Feature | Feature-Issue mit Kriterien + kurzer Plan | `km-theme-feature`, `km-app-feature` |
 | Bug / kleine Änderung | Bug-Issue mit 1–3 Kriterien, direkt umsetzen | `km-bugfix` |
 | Wunsch gegen freigegebene Spec | Change Request | `km-change-request` |
@@ -67,7 +67,7 @@ Metafield-/Metaobject-Definitionen und Inhalte, Navigation, Redirects, Markets, 
 
 - `AGENTS.md` im Projekt-Repo ist die Quelle der Wahrheit für Stack, Konventionen und Definition of Done.
 - `config/settings_data.json` wird nie angefasst.
-- Nie auf ein Live-Theme pushen und nie veröffentlichen; Release über ein Duplikat des Live-Themes, das der Kunde veröffentlicht (`km-release`).
+- Nie auf ein Live-Theme pushen und nie veröffentlichen; Release über ein Duplikat des Live-Themes, das der Kunde (oder Kevin nach schriftlicher Freigabe) veröffentlicht, nie der Agent (`km-release`).
 - Shopify-API- und Liquid-Verhalten über das Shopify Dev MCP prüfen (sonst Shopify-Skills oder shopify.dev; Ungeprüftes kennzeichnen); API-Version nennen.
 - Keine Zugangsdaten, Tokens oder personenbezogenen Daten in Issues, Logs oder Commits.
 - Kundenfassungen nur als secret Gist (nie public) und ohne interne Abschnitte (API-Versionen, Repo-Pfade, Aufwände); Gist-Link und Stand im Epic.

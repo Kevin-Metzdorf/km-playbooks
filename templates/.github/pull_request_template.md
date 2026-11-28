@@ -12,6 +12,12 @@ Closes #
 
 - [ ]
 
+## Entscheidungen
+
+<!-- Nummern der Entscheidungs-Issues (Label `decision`), auf die sich der PR stützt. Sonst „keine“. -->
+
+- 
+
 ## Prüfung
 
 - Preview (unveröffentlichtes Theme / Dev-Store):

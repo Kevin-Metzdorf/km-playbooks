@@ -66,8 +66,10 @@ Pflicht-Check auf `main`. Für Apps die vorhandene CI prüfen, nichts doppeln.
   `factory`-Labels voraus, dass `labels.yml` aktuell ist).
 - Board: `./scripts/setup-project.sh owner/repo` im Playbook-Checkout (Phasen als Spalten im Feld
   `Status`). Die Factory ergänzt beim ersten Start dort nur ihre zusätzlichen Spalten (`Neu`,
-  `In Prüfung`, `Rückfrage`, `Abgelehnt`, `Abnahme`, `Fehlgeschlagen`) und das Feld `Schritt`. Project-Nummer
-  in der Factory-Config eintragen.
+  `In Prüfung`, `Rückfrage`, `Abgelehnt`, `Abnahme`, `Fehlgeschlagen`) und das Feld `Schritt`. Ein Board je Repo
+  (Entscheidung 2026-11-28); der Runner kennt derzeit nur ein Board in der Factory-Config
+  (`project`), Board je Repo folgt im Factory-Repo. Bis dahin Factory-Karten nur auf dem
+  eingetragenen Board.
 
 ## 5. Server-Seite
 
@@ -80,4 +82,4 @@ Pflicht-Check auf `main`. Für Apps die vorhandene CI prüfen, nichts doppeln.
 ## Abschluss
 
 Checkliste zeigen: setup.json ✓, CI ✓, Labels ✓, Repo an Factory gebunden ✓, Secrets ✓.
-Hinweis: „Das nächste freigegebene Issue übergibst du mit `/to-factory <nr>`."
+Hinweis: „Das nächste freigegebene Issue übergibst du mit dem Skill `to-factory`."
