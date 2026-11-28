@@ -5,7 +5,7 @@
 #
 # Nutzung:
 #   ./scripts/publish-kundenfassung.sh \
-#     --kunde "De Berkel" --thema "Barrierefreiheits-Audit" \
+#     --kunde "Beispielkunde" --thema "Barrierefreiheits-Audit" \
 #     --version 1.0 --datei pfad/zur/kundenfassung.md [--stand JJJJ-MM-TT] [--dry-run] [--force]
 #
 # Danach Gist-URL, Stand/Revision und Freigabe-Nachweis im Epic-Issue eintragen.

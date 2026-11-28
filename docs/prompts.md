@@ -4,6 +4,20 @@ Kopierfertige Einstiege. Die Skills liefern die Details; der Prompt nennt nur Si
 
 Die Prompts sind normale Sprache und funktionieren in jedem unterstützten Coding-Agenten. Wie man einen Skill je Agent ausdrücklich aufruft, steht in [`docs/agenten.md`](agenten.md).
 
+## Neue Kundenanfrage (Teams, Mail, Slack)
+
+```
+Nutze km-intake. Quelle: <Teams/Mail/Slack>, Eingang <Datum>. Nachricht:
+<Text einfügen>
+Ordne ein, analysiere ggf. den Vorbild-Shop <URL>, schreib die Rückfragen als Kundenfassung und leg das Anfrage-Issue an.
+```
+
+## Aufwand schätzen
+
+```
+Nutze km-estimate für Issue #<nr>. Schätze je Teil als Spanne und schreib die Kundenfassung ohne Stunden und Preise.
+```
+
 ## Neue Anforderung → Spec
 
 ```
@@ -82,6 +96,18 @@ Nutze km-theme-feature für Issue #<nr>. Erst den Plan vorlegen und auf meine Be
 Nutze km-app-feature für Issue #<nr>. Prüfe Scopes und API-Version, dann den Plan vorlegen und auf meine Bestätigung warten.
 ```
 
+## An die Factory übergeben
+
+```
+Nutze to-factory für Issue #<nr>.
+```
+
+## Release (Theme)
+
+```
+Nutze km-release für PR #<nr>. Live-Theme per theme list prüfen, Duplikat als Preview, Abnahme-Liste als Kundenfassung, admin-task für die Veröffentlichung.
+```
+
 ## Bug
 
 ```
@@ -92,6 +118,12 @@ Nutze km-bugfix für Issue #<nr>. Reproduzieren, Ursache benennen, minimal fixen
 
 ```
 Nutze km-pr-review für PR #<nr>.
+```
+
+## Repo übernehmen
+
+```
+Nutze km-project-scan für dieses Repo. Erst Befunde und Konfliktmatrix, dann höchstens 4 Fragen, Doku erst nach meinen Antworten.
 ```
 
 ## Change Request

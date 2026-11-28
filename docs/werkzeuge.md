@@ -30,7 +30,7 @@ Das Skript legt das Project „`<repo>` – SDD“ an (anderer Titel mit `--tite
 | `Bereich` | Theme · App · Admin |
 | `Aufwand` | S (≤ 4 h) · M (≤ 16 h) · L (> 16 h), gesetzt von `km-estimate` |
 
-Die Shopify Factory nutzt dasselbe Feld `Status`: Beim ersten Start ergänzt sie ihre zusätzlichen Spalten (Neu, In Prüfung, Rückfrage, Abgelehnt, Abnahme, Fehlgeschlagen). Bereit, In Arbeit, Review und Done bedeuten in beiden dasselbe. **Abnahme** ist die Prüfung durch den Factory-Agenten vor dem Review; **Kundenabnahme** ist die Abnahme durch den Kunden im Preview nach dem Merge (`km-release`). Das Skript ordnet die Phasen in seiner Reihenfolge und stellt fremde Spalten vor `Done`; vorhandene Spalten behalten ihre ID, Werte der Issues bleiben erhalten. Bei einem neuen Project entfallen die Standardspalten Todo und In Progress. Factory-Doku: `docs/factory.md` (kommt mit PR 4).
+Die Shopify Factory nutzt dasselbe Feld `Status`: Beim ersten Start ergänzt sie ihre zusätzlichen Spalten (Neu, In Prüfung, Rückfrage, Abgelehnt, Abnahme, Fehlgeschlagen). Bereit, In Arbeit, Review und Done bedeuten in beiden dasselbe. **Abnahme** ist die Prüfung durch den Factory-Agenten vor dem Review; **Kundenabnahme** ist die Abnahme durch den Kunden im Preview nach dem Merge (`km-release`). Das Skript ordnet die Phasen in seiner Reihenfolge und stellt fremde Spalten vor `Done`; vorhandene Spalten behalten ihre ID, Werte der Issues bleiben erhalten. Bei einem neuen Project entfallen die Standardspalten Todo und In Progress. Details: [`docs/factory.md`](factory.md).
 
 Labels kommen getrennt: `./scripts/sync-labels.sh owner/repo`.
 

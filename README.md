@@ -24,7 +24,9 @@ Zentrale Quelle für den Spec-Driven-Development-Prozess (SDD) von Kevin Metzdor
 
 ## Ablauf
 
-GitHub Issues sind der sichtbare SDD-Ablauf: Das Epic-Issue trägt die freigegebene Spec vollständig, die Feature- und Admin-Issues hängen daran, Freigabe-Nachweis und Review stehen im Epic bzw. PR. Jira ist nicht Teil des Prozesses. Die Kundenfassung geht als secret Gist zum Kunden (Link per Mail), Mail ist Rückkanal und Freigabeweg; Confluence ist optional. Das Review übernimmt Kevin oder ein beliebiger Agent; festgelegt ist nur die Checkliste aus `km-pr-review`, kein bestimmter Reviewer oder Bot. Details: [`docs/prozess.md`](docs/prozess.md).
+Der Ablauf deckt den ganzen Weg ab: **Anfrage** aus Teams, Mail oder Slack (`km-intake`, `km-estimate`) → **Spec und Freigabe** (`km-sdd-spec`) → **Umsetzung** selbst oder durch die Shopify Factory (`to-factory`) → **Review** in frischem Kontext (`km-pr-review`) → **Release** über ein Duplikat des Live-Themes (`km-release`).
+
+GitHub ist die einzige Quelle: Issues (inkl. Anfragen und Entscheidungen mit Label `decision`), GitHub Projects als Board, PRs. Alles, was der Kunde lesen soll, geht als secret Gist in einfacher Sprache raus; der Link kommt über den Kanal des Kunden. Slack ist Notizblock und Meldekanal. Jira, awork und EGM sind nicht Teil des Prozesses; Confluence ist optional. Details: [`docs/prozess.md`](docs/prozess.md), [`docs/werkzeuge.md`](docs/werkzeuge.md), [`docs/kunde.md`](docs/kunde.md).
 
 ## Skills
 
@@ -71,7 +73,7 @@ Die Kundenfassung (Markdown) geht als **secret** Gist zum Kunden; das Skript pr�
 
 ```bash
 ./scripts/publish-kundenfassung.sh \
-  --kunde "De Berkel" --thema "Barrierefreiheits-Audit" --version 1.0 \
+  --kunde "Beispielkunde" --thema "Barrierefreiheits-Audit" --version 1.0 \
   --datei pfad/zur/kundenfassung.md --dry-run
 # ohne --dry-run: prüft die EXTERN-Regeln, legt den secret Gist an und gibt die URL aus
 ```
