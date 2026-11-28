@@ -36,6 +36,8 @@ GitHub Issues sind der sichtbare SDD-Ablauf: Das Epic-Issue trägt die freigegeb
 | `km-pr-review` | PR-Review gegen AGENTS.md und Akzeptanzkriterien |
 | `km-tech-analysis` | Aufgabe vor der Umsetzung per Expertenblick schärfen: Methoden, Rohmaterial, Werkzeuge und Prüfinstanzen in die Aufgabenstellung einarbeiten (automatisch beim Schärfen von Aufgaben, auch manuell per `/km-tech-analysis`) |
 | `km-change-request` | Kundenwunsch gegen freigegebene Spec: CR prüfen, Aufwand/Termin bewerten, CR-Issue + Freigabe, Spec aktualisieren |
+| `km-a11y-audit` | Zeitboxiertes Barrierefreiheits-Audit (WCAG 2.2 AA) für ein Theme: Repo-Code, dann Live-URL, Bericht mit Kunden- und Rohfassung |
+| `km-project-scan` | Belegter Repo-Scan vor der Arbeit: Randbedingungen erheben, Konfliktmatrix Doku ↔ Code, `AGENTS.md` nach Frage-Gate nachziehen |
 
 ## Einrichtung
 

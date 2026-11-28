@@ -22,7 +22,7 @@ compatibility: "git. Optional: gh CLI oder GitHub-MCP, Shopify Dev MCP."
 6. Shopify-spezifisch prüfen (Liquid bzw. GraphQL verifizieren, siehe Werkzeuge; API-Version nennen).
 7. Ergebnis als PR-Review oder PR-Kommentar mit Datum im PR dokumentieren: Ergebnis, Befunde, offene Fragen.
 
-Reviewer ist eine Person oder ein beliebiger Agent. Ein Review durch Mensch oder Agent erfüllt das Review-Gate.
+Reviewer ist eine Person oder ein beliebiger Agent. Ein Review durch Mensch oder Agent erfüllt das Review-Gate. Ein Agent prüft in einem frischen Kontext ohne den Gesprächsverlauf, in dem der PR entstanden ist (z. B. als Subagent): Er kennt nur `AGENTS.md`, Issue, Spec und Diff.
 
 ## Prüfpunkte
 
