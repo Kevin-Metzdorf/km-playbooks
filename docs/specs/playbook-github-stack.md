@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Epic** | #<nr> |
+| **Epic** | #43 |
 | **Status** | Entwurf |
 | **Version** | 0.1 |
 | **Bereich** | Playbook (Skills, Doku, Vorlagen, Skripte) |
