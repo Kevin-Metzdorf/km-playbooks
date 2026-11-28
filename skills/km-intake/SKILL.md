@@ -22,7 +22,7 @@ Ziel: Aus einer losen Nachricht wird ein Issue, das jeder versteht, und eine Rü
 
 ## 2. Anfrage festhalten
 
-- Quelle (Teams · Mail · Slack), Datum, Absender-Rolle (keine privaten Kontaktdaten), Wortlaut sinngemäß in 2–4 Sätzen.
+- Quelle (Teams · Mail · Slack · Gespräch), Datum, Absender-Rolle (keine privaten Kontaktdaten), Wortlaut sinngemäß in 2–4 Sätzen.
 - Was der Kunde erreichen will (Ziel), nicht nur, was er beschreibt (Lösung).
 
 ## 3. Vorbild-Shop analysieren (nur bei „wie auf Shop X“)
@@ -51,24 +51,25 @@ Ziel: Aus einer losen Nachricht wird ein Issue, das jeder versteht, und eine Rü
 ## 6. Kundenfassung (secret Gist)
 
 Schreibregeln:
-- Oben: „Was wir von Ihnen brauchen“ mit den Fragen, nummeriert.
-- Kurze Sätze, Alltagswörter; jeder unvermeidbare Fachbegriff wird in einem Halbsatz erklärt.
-- Vor dem Schreiben die Primärquelle prüfen (Mail, Gesprächsnotiz, Freigabe), nicht nur die eigene Zusammenfassung.
-- Jeder Punkt ist einer Gruppe zugeordnet: entschieden · offen bei uns · ungeklärt.
-- Keine Preise, Stunden, Repo-Pfade, internen Notizen oder Daten anderer Kunden. Nichts versprechen, was nicht geprüft ist.
+- Oben „Was wir von Ihnen brauchen“, nummeriert; darunter, worum es geht, und der Stand jedes Punkts (entschieden · offen bei uns · ungeklärt).
+- Kurze Sätze, Alltagswörter; jeder unvermeidbare Fachbegriff wird in einem Halbsatz erklärt; Fragen möglichst als Ja/Nein oder Auswahl.
+- Vorher die Primärquelle prüfen (Mail, Gesprächsnotiz, Freigabe), nicht nur die eigene Zusammenfassung.
+- Entschiedenes nicht neu öffnen; eigene Planänderungen als Änderung mit Grund benennen; keine Schuldzuweisung.
+- Nichts versprechen, was nicht geprüft ist.
+- Nicht hinein: Stunden, Preise, Repo-Pfade, AK-IDs, interne Notizen, personenbezogene Daten, Daten anderer Kunden.
 
-Veröffentlichen als secret Gist: `gh gist create --secret --desc "<Kunde/Projekt> – <Thema> · Stand <JJJJ-MM-TT>" <datei>`. Nie public. Gibt es ein Prüfskript für Kundenfassungen, dieses verwenden. Dazu eine Begleitnachricht von 2–3 Sätzen mit dem Link, zum Kopieren in Teams, Mail oder Slack.
+Veröffentlichen mit dem Skript `publish-kundenfassung.sh` des Playbooks (`--kunde --thema --version --datei`; prüft interne Marker und legt einen secret Gist an). Ohne Skript: `gh gist create --secret --desc "<Kunde/Projekt> – <Thema> · Stand <JJJJ-MM-TT> · v<Version>" <datei>`. Nie public. Dazu eine Begleitnachricht von 2–3 Sätzen mit dem Link, die der Nutzer über den Kanal des Kunden (Teams, Mail, Slack) verschickt.
 
 ## 7. Issue anlegen
 
-Formular „Anfrage“ (Label `anfrage`) mit Quelle, Datum, Zusammenfassung, Ziel, Vorbild-Analyse, Einordnung, nächstem Skill, Gist-Link und Stand. Vor dem Anlegen den Text zeigen und bestätigen lassen.
+Formular „Anfrage“ (Label `anfrage`) mit Quelle, Datum, Absender-Rolle, Zusammenfassung, Ziel, Vorbild-Analyse, Einordnung, nächstem Skill, Gist-Link und Stand. Vor dem Anlegen den Text zeigen und bestätigen lassen.
 
 ## Feste Regeln
 
 - Rückfragen an den Nutzer (nicht an den Kunden) eine nach der anderen.
 - Entschiedenes und Freigegebenes nicht neu öffnen; auf die Stelle verweisen.
 - Keine Zugangsdaten, Tokens oder personenbezogenen Daten in Issue, Gist oder Log.
-- Nie selbst an den Kunden senden; Kevin verschickt.
+- Nie selbst an den Kunden senden; der Nutzer verschickt.
 
 ## Ausgabe
 

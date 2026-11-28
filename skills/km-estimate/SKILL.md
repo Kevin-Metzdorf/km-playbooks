@@ -37,7 +37,7 @@ Pro Teil eine Zeile, je mit Spanne in Stunden (min–max):
 
 ## 3. Interne Schätzung im Issue
 
-Als Kommentar im Anfrage- oder CR-Issue: Tabelle, Summe als Spanne, Annahmen, Risiken, offene Fragen, Datum. Feld `Aufwand` im Project setzen (S ≤ 4 h · M ≤ 16 h · L > 16 h, Obergrenze der Spanne).
+Als Kommentar im Anfrage- oder CR-Issue: Tabelle, Summe als Spanne, Annahmen, Risiken, offene Fragen, Datum. Hat der Kunde Zugriff auf das Repo, die Schätzung nicht ins Issue schreiben, sondern dem Nutzer ausgeben. Feld `Aufwand` im Project setzen, falls vorhanden (S ≤ 4 h · M ≤ 16 h · L > 16 h, Obergrenze der Spanne).
 
 ## 4. Kundenfassung (secret Gist)
 
@@ -48,20 +48,21 @@ Inhalt, in dieser Reihenfolge:
 4. **Stand der Punkte** – jeder Punkt als entschieden · offen bei uns · ungeklärt.
 
 Schreibregeln:
-- Kurze Sätze, Alltagswörter; jeder unvermeidbare Fachbegriff wird in einem Halbsatz erklärt.
-- Vor dem Schreiben die Primärquelle prüfen (Mail, Gesprächsnotiz, Freigabe), nicht nur die eigene Zusammenfassung.
-- **Keine Stunden und keine Preise** im Gist; das Angebot geht getrennt (PDF/Mail).
-- Nichts versprechen, was nicht geprüft ist. Eigene Planänderungen als Änderung mit Grund benennen.
-- Keine Schuldzuweisung, keine Repo-Pfade, keine internen Notizen.
+- Oben „Was wir von Ihnen brauchen“, nummeriert; darunter, worum es geht, und der Stand jedes Punkts (entschieden · offen bei uns · ungeklärt).
+- Kurze Sätze, Alltagswörter; jeder unvermeidbare Fachbegriff wird in einem Halbsatz erklärt; Fragen möglichst als Ja/Nein oder Auswahl.
+- Vorher die Primärquelle prüfen (Mail, Gesprächsnotiz, Freigabe), nicht nur die eigene Zusammenfassung.
+- Entschiedenes nicht neu öffnen; eigene Planänderungen als Änderung mit Grund benennen; keine Schuldzuweisung.
+- Nichts versprechen, was nicht geprüft ist.
+- Nicht hinein: Stunden, Preise, Repo-Pfade, AK-IDs, interne Notizen, personenbezogene Daten, Daten anderer Kunden.
 
-Veröffentlichen als secret Gist: `gh gist create --secret --desc "<Kunde/Projekt> – <Thema> · Stand <JJJJ-MM-TT>" <datei>`. Nie public. Gibt es ein Prüfskript für Kundenfassungen, dieses verwenden. Begleitnachricht von 2–3 Sätzen mit Link zum Kopieren in Teams, Mail oder Slack. Gist-Link und Stand im Issue eintragen.
+Veröffentlichen mit dem Skript `publish-kundenfassung.sh` des Playbooks (`--kunde --thema --version --datei`; prüft interne Marker und legt einen secret Gist an). Ohne Skript: `gh gist create --secret --desc "<Kunde/Projekt> – <Thema> · Stand <JJJJ-MM-TT> · v<Version>" <datei>`. Nie public. Dazu eine Begleitnachricht von 2–3 Sätzen mit dem Link, die der Nutzer über den Kanal des Kunden (Teams, Mail, Slack) verschickt. Gist-Link und Stand im Issue eintragen.
 
 ## Feste Regeln
 
 - Rückfragen an den Nutzer eine nach der anderen.
 - Die Schätzung ist eine Spanne mit Annahmen, nie eine Zusage.
 - Keine Zugangsdaten, Tokens oder personenbezogenen Daten.
-- Nie selbst an den Kunden senden; Kevin verschickt.
+- Nie selbst an den Kunden senden; der Nutzer verschickt.
 
 ## Ausgabe
 

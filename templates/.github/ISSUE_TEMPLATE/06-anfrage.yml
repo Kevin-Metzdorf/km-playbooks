@@ -17,6 +17,12 @@ body:
       placeholder: JJJJ-MM-TT
     validations:
       required: true
+  - type: input
+    id: absender
+    attributes:
+      label: Absender-Rolle
+      description: Rolle, nicht Name oder Kontaktdaten.
+      placeholder: Inhaber, Marketing, Agentur des Kunden
   - type: textarea
     id: zusammenfassung
     attributes:
