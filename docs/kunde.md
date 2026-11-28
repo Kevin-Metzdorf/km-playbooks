@@ -22,6 +22,30 @@ Der Standardweg zum Kunden ist ein secret Gist-Link, per Mail verschickt. Mail i
 | 4 Umsetzung | Status-Update als Gist (Link per Mail) oder GitHub-Kommentar | Nichts, außer bei Rückfragen | je Spec |
 | 5 Abnahme | Abnahme-Checkliste (die Akzeptanzkriterien) | Jedes Kriterium prüfen und abhaken | – |
 
+## Eingangskanäle
+
+Kunden schreiben über **Teams, Mail oder Slack**. Jede Anfrage wird mit `km-intake` zu einem Issue „Anfrage“; was im Chat geklärt wird, kommt als Kommentar oder Entscheidungs-Issue (Label `decision`) nach GitHub. Der Kanal ist nie die Quelle.
+
+## Kundenfassungen schreiben (secret Gist)
+
+Alles, was der Kunde lesen soll – Rückfragen, Schätzung, Spec, Status, Abnahme-Liste –, geht als **secret Gist** raus, veröffentlicht mit `scripts/publish-kundenfassung.sh`, dazu eine Begleitnachricht von 2–3 Sätzen mit dem Link über den Kanal des Kunden. Der Kunde braucht kein technisches Vorwissen.
+
+**Aufbau**
+1. **Was wir von Ihnen brauchen** – Fragen, Freigaben, Material, nummeriert, ggf. mit Datum.
+2. **Worum es geht** – das Ergebnis aus Sicht des Shop-Besuchers, in 2–4 Sätzen.
+3. **Stand der Punkte** – jeder Punkt in genau einer Gruppe: *entschieden* (mit Datum und Quelle) · *offen bei uns* · *ungeklärt*.
+4. Details nur, wenn nötig, darunter.
+
+**Schreibregeln**
+- Kurze Sätze, Alltagswörter. Jeder unvermeidbare Fachbegriff wird in einem Halbsatz erklärt („Metafeld – ein Zusatzfeld am Produkt“).
+- Fragen möglichst als Ja/Nein oder Auswahl, mit Beispiel.
+- Vor dem Schreiben die Primärquelle prüfen (Mail, Gesprächsnotiz, Freigabe), nicht nur die eigene Zusammenfassung. Gibt es nur unsere Zusammenfassung, das sagen.
+- Entschiedenes und Freigegebenes nicht neu öffnen. Auf den vereinbarten Stand und vorhandene Funktionen verweisen; ein anderer Wunsch ist ein Change Request.
+- Ändern wir unseren eigenen Plan, sagen wir das als Änderung mit Grund.
+- Ziel ist ein richtiger Stand, nicht wer recht hatte: keine Schuldzuweisung, nichts auf den Kunden abwälzen.
+- Nichts versprechen, was nicht geprüft ist.
+- Nicht hinein: Stunden, Preise, Verträge, Repo-Pfade, API-Versionen, interne Notizen, personenbezogene Daten, Daten anderer Kunden.
+
 ## Regeln
 
 - **Die Quelle ist das Repo.** Die Spec-Datei `docs/specs/<thema>.md` ist die Quelle. Das Epic-Issue trägt die freigegebene Spec vollständig als sichtbare Kopie mit derselben Versionsnummer, die Kundenfassung (secret Gist; alternativ Confluence, wenn der Kunde es nutzt, oder PDF/Mail bei vertraulichen Inhalten) ebenso. Wird die Spec im Repo geändert, wird die Version hochgezählt und Epic samt Kundenfassung aktualisiert.
